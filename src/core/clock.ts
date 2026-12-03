@@ -128,14 +128,19 @@ export function parseDurationInput(raw: string): number | null {
     return Math.min(maxSeconds, totalSeconds);
   }
 
-  // Treat "M.SS" with 2 digits after dot (e.g. "0.15", "0.61", "1.15") as M minutes + SS seconds
-  const dotMinSec = trimmed.match(/^(\d+)\.(\d{2})$/);
+  // Treat "M.SS" with 2 digits after dot (e.g. "0.15", "0.61", "1.15") as M minutes + SS seconds,
+  // and "0.S" with 1 digit after dot (e.g. "0.1") as S * 10 seconds ("0.10" -> 10s).
+  const dotMinSec = trimmed.match(/^(\d+)\.(\d{1,2})$/);
   if (dotMinSec) {
-    const mins = Number(dotMinSec[1]);
-    const secs = Number(dotMinSec[2]);
-    const totalSeconds = mins * 60 + secs;
-    if (totalSeconds > 0) {
-      return Math.min(maxSeconds, totalSeconds);
+    const minStr = dotMinSec[1] ?? '';
+    const secStr = dotMinSec[2] ?? '';
+    if (secStr.length === 2 || minStr === '0') {
+      const mins = Number(minStr);
+      const secs = secStr.length === 1 ? Number(secStr) * 10 : Number(secStr);
+      const totalSeconds = mins * 60 + secs;
+      if (totalSeconds > 0) {
+        return Math.min(maxSeconds, totalSeconds);
+      }
     }
   }
 

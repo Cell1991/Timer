@@ -34,11 +34,11 @@ export function getPlannedSecondsForMode(
   switch (mode) {
     case 'focus':
     case 'pomodoro':
-      return prefs.focusMinutes * 60;
+      return Math.max(1, Math.round(prefs.focusMinutes * 60));
     case 'short_break':
-      return prefs.shortBreakMinutes * 60;
+      return Math.max(1, Math.round(prefs.shortBreakMinutes * 60));
     case 'long_break':
-      return prefs.longBreakMinutes * 60;
+      return Math.max(1, Math.round(prefs.longBreakMinutes * 60));
     case 'interval':
       return 45; // default 45s work sprint
     case 'sleep':
@@ -180,10 +180,10 @@ function getNextPomodoroTransition(
   }
   const nextSeconds =
     nextPhase === 'focus'
-      ? prefs.focusMinutes * 60
+      ? Math.max(1, Math.round(prefs.focusMinutes * 60))
       : nextPhase === 'long_break'
-        ? prefs.longBreakMinutes * 60
-        : prefs.shortBreakMinutes * 60;
+        ? Math.max(1, Math.round(prefs.longBreakMinutes * 60))
+        : Math.max(1, Math.round(prefs.shortBreakMinutes * 60));
   return { nextPhase, nextRound, nextSeconds };
 }
 
@@ -256,7 +256,7 @@ export const useTimerStore = create<TimerState>((set, get) => ({
     if (customMinutes !== undefined) {
       targetState = {
         ...createInitialModeState(mode, prefs),
-        plannedSeconds: customMinutes * 60,
+        plannedSeconds: Math.max(1, Math.round(customMinutes * 60)),
       };
       nextModeStates[mode] = targetState;
     }
@@ -280,12 +280,17 @@ export const useTimerStore = create<TimerState>((set, get) => ({
     }
 
     const clamped = Math.max(1, Math.min(180 * 60, Math.round(seconds)));
-    const wholeMinutes = Math.max(1, Math.round(clamped / 60));
+    const exactMinutes = clamped / 60;
 
     const prefs = { ...state.preferences };
-    if (state.mode === 'focus') prefs.focusMinutes = wholeMinutes;
-    if (state.mode === 'short_break') prefs.shortBreakMinutes = wholeMinutes;
-    if (state.mode === 'long_break') prefs.longBreakMinutes = wholeMinutes;
+    if (state.mode === 'focus') prefs.focusMinutes = exactMinutes;
+    if (state.mode === 'short_break') prefs.shortBreakMinutes = exactMinutes;
+    if (state.mode === 'long_break') prefs.longBreakMinutes = exactMinutes;
+    if (state.mode === 'pomodoro') {
+      if (state.pomodoroPhase === 'focus') prefs.focusMinutes = exactMinutes;
+      else if (state.pomodoroPhase === 'short_break') prefs.shortBreakMinutes = exactMinutes;
+      else prefs.longBreakMinutes = exactMinutes;
+    }
     repository.savePreferences(prefs);
 
     set({
@@ -781,8 +786,19 @@ export const useTimerStore = create<TimerState>((set, get) => ({
     repository.savePreferences(next);
     void apiClient.savePreferences(next);
     const state = get();
-    const shouldUpdatePlanned = state.status === 'idle';
-    const nextPlanned = getPlannedSecondsForMode(state.mode, next);
+    const durationChanged =
+      patch.focusMinutes !== undefined ||
+      patch.shortBreakMinutes !== undefined ||
+      patch.longBreakMinutes !== undefined;
+    const shouldUpdatePlanned = state.status === 'idle' && durationChanged;
+    const nextPlanned =
+      state.mode === 'pomodoro'
+        ? state.pomodoroPhase === 'focus'
+          ? Math.max(1, Math.round(next.focusMinutes * 60))
+          : state.pomodoroPhase === 'long_break'
+            ? Math.max(1, Math.round(next.longBreakMinutes * 60))
+            : Math.max(1, Math.round(next.shortBreakMinutes * 60))
+        : getPlannedSecondsForMode(state.mode, next);
 
     if (
       patch.ambientVolume !== undefined ||

@@ -72,6 +72,12 @@ export function TimerDisplay({
   const [draftTime, setDraftTime] = useState('');
   const inputRef = useRef<HTMLInputElement | null>(null);
 
+  const [editingPomoField, setEditingPomoField] = useState<
+    'focus' | 'short_break' | 'long_break' | null
+  >(null);
+  const [draftPomoValue, setDraftPomoValue] = useState('');
+  const pomoInputRef = useRef<HTMLInputElement | null>(null);
+
   const canEditTime = (status === 'idle' || status === 'completed') && mode !== 'flow';
 
   useEffect(() => {
@@ -86,6 +92,13 @@ export function TimerDisplay({
       inputRef.current?.select();
     }
   }, [isEditingTime]);
+
+  useEffect(() => {
+    if (editingPomoField) {
+      pomoInputRef.current?.focus();
+      pomoInputRef.current?.select();
+    }
+  }, [editingPomoField]);
 
   const startEditingTime = () => {
     if (!canEditTime) return;
@@ -131,6 +144,7 @@ export function TimerDisplay({
       if (pomodoroPhase === 'focus') updatePreferences({ focusMinutes: nextMin });
       else if (pomodoroPhase === 'short_break') updatePreferences({ shortBreakMinutes: nextMin });
       else updatePreferences({ longBreakMinutes: nextMin });
+      return;
     }
     setMode(mode, nextMin);
   };
@@ -157,75 +171,133 @@ export function TimerDisplay({
 
   return (
     <div className="flex flex-col items-center gap-8">
-      {/* Pomodoro Focus / Break / Long Durations above the clock */}
-      {mode === 'pomodoro' && status === 'idle' && (
-        <div className="inline-flex items-center divide-x divide-neutral-200/80 whitespace-nowrap text-xs">
-          {[
-            {
-              label: 'Focus',
-              value: preferences.focusMinutes,
-              min: 1,
-              max: 120,
-              step: 5,
-              onChange: (v: number) => {
-                updatePreferences({ focusMinutes: v });
-                if (pomodoroPhase === 'focus') setMode('pomodoro', v);
+      <div className="relative flex items-center justify-center">
+        {/* Pomodoro Focus / Break / Long Durations floating above the clock so clock position never shifts */}
+        {mode === 'pomodoro' && status === 'idle' && (
+          <div className="absolute -top-12 left-1/2 z-20 inline-flex -translate-x-1/2 items-center divide-x divide-neutral-200/80 whitespace-nowrap text-xs">
+          {(
+            [
+              {
+                key: 'focus',
+                label: 'Focus',
+                value: preferences.focusMinutes,
+                min: 1,
+                max: 120,
+                step: 5,
+                onChangeMinutes: (v: number) => updatePreferences({ focusMinutes: v }),
               },
-            },
-            {
-              label: 'Break',
-              value: preferences.shortBreakMinutes,
-              min: 1,
-              max: 60,
-              step: 1,
-              onChange: (v: number) => {
-                updatePreferences({ shortBreakMinutes: v });
-                if (pomodoroPhase === 'short_break') setMode('pomodoro', v);
+              {
+                key: 'short_break',
+                label: 'Break',
+                value: preferences.shortBreakMinutes,
+                min: 1,
+                max: 60,
+                step: 1,
+                onChangeMinutes: (v: number) => updatePreferences({ shortBreakMinutes: v }),
               },
-            },
-            {
-              label: 'Long',
-              value: preferences.longBreakMinutes,
-              min: 1,
-              max: 90,
-              step: 5,
-              onChange: (v: number) => {
-                updatePreferences({ longBreakMinutes: v });
-                if (pomodoroPhase === 'long_break') setMode('pomodoro', v);
+              {
+                key: 'long_break',
+                label: 'Long',
+                value: preferences.longBreakMinutes,
+                min: 1,
+                max: 90,
+                step: 5,
+                onChangeMinutes: (v: number) => updatePreferences({ longBreakMinutes: v }),
               },
-            },
-          ].map((item) => (
-            <div key={item.label} className="flex items-center gap-1 px-2.5 py-0.5 sm:px-3.5">
-              <span className="text-neutral-400">{item.label}</span>
-              <button
-                type="button"
-                onClick={() =>
-                  item.onChange(Math.max(item.min, item.value - item.step))
-                }
-                className="flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-900"
-                title={`Decrease ${item.label}`}
-              >
-                <Minus className="h-3 w-3" />
-              </button>
-              <span className="font-mono-timer min-w-[2rem] text-center font-medium text-neutral-900">
-                {item.value}m
-              </span>
-              <button
-                type="button"
-                onClick={() =>
-                  item.onChange(Math.min(item.max, item.value + item.step))
-                }
-                className="flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-900"
-                title={`Increase ${item.label}`}
-              >
-                <Plus className="h-3 w-3" />
-              </button>
-            </div>
-          ))}
-        </div>
-      )}
+            ] as const
+          ).map((item) => {
+            const totalSecs = Math.max(1, Math.round(item.value * 60));
+            const formattedPomo =
+              totalSecs % 60 === 0
+                ? `${totalSecs / 60}m`
+                : totalSecs < 60
+                  ? `${totalSecs}s`
+                  : `${Math.floor(totalSecs / 60)}m ${totalSecs % 60}s`;
+            const isEditingThis = editingPomoField === item.key;
 
-      {/* Circular Minimal Clock */}
+            const startPomoEdit = () => {
+              setDraftPomoValue(
+                totalSecs % 60 === 0
+                  ? String(totalSecs / 60)
+                  : formatDurationMs(totalSecs * 1000),
+              );
+              setEditingPomoField(item.key);
+            };
+
+            const commitPomoEdit = () => {
+              const parsed = parseDurationInput(draftPomoValue);
+              if (parsed !== null) {
+                const clampedSecs = Math.max(1, Math.min(item.max * 60, parsed));
+                item.onChangeMinutes(clampedSecs / 60);
+              }
+              setEditingPomoField(null);
+            };
+
+            return (
+              <div key={item.key} className="flex items-center gap-1 px-2.5 py-0.5 sm:px-3.5">
+                <span className="text-neutral-400">{item.label}</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (totalSecs <= 60) {
+                      item.onChangeMinutes(Math.max(1, totalSecs - 10) / 60);
+                    } else {
+                      item.onChangeMinutes(Math.max(item.min, Math.round(item.value) - item.step));
+                    }
+                  }}
+                  className="flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-900"
+                  title={`Decrease ${item.label}`}
+                >
+                  <Minus className="h-3 w-3" />
+                </button>
+                {isEditingThis ? (
+                  <input
+                    ref={pomoInputRef}
+                    type="text"
+                    value={draftPomoValue}
+                    onChange={(e) => setDraftPomoValue(e.target.value)}
+                    onBlur={commitPomoEdit}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        commitPomoEdit();
+                      } else if (e.key === 'Escape') {
+                        setEditingPomoField(null);
+                      }
+                    }}
+                    aria-label={`Edit ${item.label} duration`}
+                    className="font-mono-timer w-14 border-b border-neutral-900 bg-transparent text-center text-xs font-medium text-neutral-900 focus:outline-none"
+                  />
+                ) : (
+                  <button
+                    type="button"
+                    onClick={startPomoEdit}
+                    title={`Click to type ${item.label} duration (e.g. 25, 0.15, 1:30)`}
+                    className="font-mono-timer min-w-[2.25rem] cursor-text rounded px-1 py-0.5 text-center font-medium text-neutral-900 transition-colors hover:bg-neutral-100"
+                  >
+                    {formattedPomo}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (totalSecs < 60) {
+                      item.onChangeMinutes(1);
+                    } else {
+                      item.onChangeMinutes(Math.min(item.max, Math.round(item.value) + item.step));
+                    }
+                  }}
+                  className="flex h-5 w-5 cursor-pointer items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-900"
+                  title={`Increase ${item.label}`}
+                >
+                  <Plus className="h-3 w-3" />
+                </button>
+              </div>
+            );
+          })}
+          </div>
+        )}
+
+        {/* Circular Minimal Clock */}
       <div
         onClick={status === 'completed' ? reset : undefined}
         role={status === 'completed' ? 'button' : undefined}
@@ -565,6 +637,7 @@ export function TimerDisplay({
           )}
         </div>
       </div>
+      </div>
 
       {/* Mode-Specific Quick Controls (borderless text with subtle hairline dividers) */}
       <div className="flex min-h-[28px] items-center justify-center">
@@ -631,7 +704,6 @@ export function TimerDisplay({
                           shortBreakMinutes: p.b,
                           longBreakMinutes: p.l,
                         });
-                        setMode('pomodoro', p.f);
                       }}
                       className={`relative cursor-pointer px-3 py-0.5 text-xs tracking-wide transition-colors ${
                         active

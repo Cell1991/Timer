@@ -66,6 +66,7 @@ describe('time formatting', () => {
     expect(parseDurationInput('1.5')).toBe(90);
     expect(parseDurationInput('12:30')).toBe(750);
     expect(parseDurationInput('0:45')).toBe(45);
+    expect(parseDurationInput('0.1')).toBe(10);
     expect(parseDurationInput('0.15')).toBe(15);
     expect(parseDurationInput('0.61')).toBe(61);
     expect(parseDurationInput('1.15')).toBe(75);

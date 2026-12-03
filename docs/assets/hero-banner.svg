@@ -152,8 +152,8 @@
 
     <!-- Calm High-Clarity Description -->
     <text x="0" y="184" class="sans" font-size="15.5" font-weight="400" fill="#3F3F46">
-      <tspan x="0" dy="0">A serene, Swiss-inspired focus workspace uniting a drift-free 60 FPS</tspan>
-      <tspan x="0" dy="24">wall-clock engine, a 100-sound multi-layer acoustic studio, and</tspan>
+      <tspan x="0" dy="0">A serene, Swiss-inspired focus workspace uniting a drift-free</tspan>
+      <tspan x="0" dy="24">wall-clock timer, a 100-sound multi-layer acoustic studio, and</tspan>
       <tspan x="0" dy="24">always-on-top Picture-in-Picture &amp; Electron desktop widgets.</tspan>
     </text>
 
@@ -177,7 +177,7 @@
 
       <!-- Spec 3 -->
       <g transform="translate(318, 16)">
-        <text x="0" y="18" class="mono" font-size="19" font-weight="600" fill="#171717">60 FPS</text>
+        <text x="0" y="18" class="mono" font-size="19" font-weight="600" fill="#171717">0 ms</text>
         <text x="0" y="37" class="sans" font-size="11" font-weight="500" fill="#71717A">Zero-Drift Clock</text>
       </g>
       <line x1="436" y1="16" x2="436" y2="52" stroke="#F4F4F5" stroke-width="1.2" />

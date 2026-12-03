@@ -27,7 +27,7 @@
   <br/>
 
   <strong>
-    A Swiss-minimal focus instrument designed for uninterrupted deep work — uniting a drift-free 60 FPS wall-clock engine, five independent concurrent timer modes, a 100-layer hybrid ambient soundscape studio, and always-on-top Picture-in-Picture &amp; Electron desktop widgets.
+    A Swiss-minimal focus instrument designed for uninterrupted deep work — uniting a drift-free wall-clock engine, five independent concurrent timer modes, a 100-layer hybrid ambient soundscape studio, and always-on-top Picture-in-Picture &amp; Electron desktop widgets.
   </strong>
 
   <br/><br/>
@@ -65,7 +65,7 @@
 
 | Architectural Pillar | Design &amp; Engineering Implementation |
 | :--- | :--- |
-| **Drift-Free Wall-Clock Engine**<br/><sub>`src/core/clock.ts` · `src/hooks/useClockTick.ts`</sub> | Computes elapsed and remaining time strictly from `Date.now()` wall-clock deltas rather than tick counters — driving smooth **60 FPS `requestAnimationFrame`** visibly, guarded by a **1s background fallback** and instant `visibilitychange` / `focus` resynchronization. |
+| **Drift-Free Wall-Clock Engine**<br/><sub>`src/core/clock.ts` · `src/hooks/useClockTick.ts`</sub> | Computes elapsed and remaining time strictly from `Date.now()` wall-clock deltas rather than tick counters — keeping the dial fluid when visible, guarded by a **1s background fallback** and instant `visibilitychange` / `focus` resynchronization. |
 | **Machined Precision Dial UI**<br/><sub>`src/components/TimerDisplay.tsx`</sub> | Concentric SVG horology crafted on `#FAFAFA` alabaster canvas with a recessed machined groove, **60 precision dial tick marks**, obsidian sweep gradient (`#A3A3A3 → #171717`), breathing leading tip orb, and looping completion ripple aura. |
 | **100-Sound Acoustic Studio**<br/><sub>`src/services/soundEngine.ts` · `src/components/AmbientBar.tsx`</sub> | Docked vertical soundwave rail expanding into a multi-layer mixer combining **71 gapless Howler.js recordings** and **29 real-time Web Audio API studio synthesizers** routed through a shared **2.8s warm stereo convolution hall reverb**. |
 | **Dual Floating Mini-Timer**<br/><sub>`src/services/pipManager.ts` · `electron/main.cjs`</sub> | Detaches into a native **Document Picture-in-Picture** window (`268×84px` via React `createPortal`, with popup fallback) on the web, or a **frameless transparent always-on-top Electron pill** (`276×88px`, toggled globally via `Ctrl/Cmd + Shift + T`). |
@@ -326,7 +326,7 @@ Timer/
 │   │   └── storage/
 │   │       └── repository.ts        # Offline-first localStorage persistence layer
 │   ├── hooks/
-│   │   └── useClockTick.ts          # 60 FPS rAF + background countdown & 30s sleep fade hook
+│   │   └── useClockTick.ts          # Wall-clock tick + background countdown & 30s sleep fade hook
 │   ├── services/
 │   │   ├── apiClient.ts             # Resilient REST client with automatic offline fallback
 │   │   ├── desktopSync.ts           # BroadcastChannel multi-window real-time sync host/client

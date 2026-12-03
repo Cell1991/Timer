@@ -12,6 +12,6 @@
     <text x="52" y="27.5" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" fill="#71717A" letter-spacing="1.2">CAPABILITIES</text>
     <text x="248" y="27" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#A1A1AA">↗</text>
     <text x="16" y="50" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" font-weight="700" fill="#111827">Core Pillars &amp; Craft</text>
-    <text x="16" y="65" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="400" fill="#71717A">60 FPS Clock · Bento Highlights</text>
+    <text x="16" y="65" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.5" font-weight="400" fill="#71717A">Zero-Drift Clock · Bento Highlights</text>
   </g>
 </svg>

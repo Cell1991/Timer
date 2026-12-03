@@ -46,14 +46,14 @@
 
     <text x="24" y="84" class="sans" font-size="12.5" fill="#52525B">
       <tspan x="24" dy="0">Computes elapsed time from wall-clock timestamps</tspan>
-      <tspan x="24" dy="19">instead of tick counters. Drives 60 FPS rAF visibly</tspan>
-      <tspan x="24" dy="19">and resyncs instantly on tab wake or window focus.</tspan>
+      <tspan x="24" dy="19">instead of tick counters. Stays exact across</tspan>
+      <tspan x="24" dy="19">background tabs with instant wake resync.</tspan>
     </text>
 
     <!-- Chips -->
     <g transform="translate(24, 146)">
       <rect width="108" height="26" rx="8" fill="#FAFAFA" stroke="#E4E4E7" />
-      <text x="54" y="16.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#27272A">60 FPS rAF</text>
+      <text x="54" y="16.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#27272A">Wall-Clock</text>
 
       <rect x="116" width="118" height="26" rx="8" fill="#FAFAFA" stroke="#E4E4E7" />
       <text x="175" y="16.5" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="#27272A">1s BG Guard</text>

@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="100%" height="100%" fill="none">
+  <defs>
+    <linearGradient id="tBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F4F4F5" />
+    </linearGradient>
+    <pattern id="tDots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.8" fill="#D4D4D8" opacity="0.5" />
+    </pattern>
+    <filter id="tCard" x="-6%" y="-10%" width="112%" height="124%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#111827" flood-opacity="0.055" />
+    </filter>
+    <style>
+      .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      @keyframes flowDash {
+        to { stroke-dashoffset: -40; }
+      }
+      .dash-flow {
+        stroke-dasharray: 5 6;
+        animation: flowDash 2.8s linear infinite;
+      }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="468" rx="20" fill="url(#tBg)" stroke="#E4E4E7" stroke-width="1.5" />
+  <rect x="2" y="2" width="1196" height="466" rx="19" fill="url(#tDots)" />
+
+  <!-- Header -->
+  <text x="42" y="38" class="mono" font-size="10.5" font-weight="600" fill="#71717A" letter-spacing="2">SYSTEM ARCHITECTURE  //  CLIENT · REAL-TIME SYNC · PERSISTENCE</text>
+  <text x="1158" y="38" text-anchor="end" class="mono" font-size="10.5" font-weight="600" fill="#111827">OFFLINE-FIRST · DUAL RUNTIME</text>
+
+  <!-- Vertical Connectors Between Tiers -->
+  <g stroke="#D4D4D8" stroke-width="2">
+    <line x1="224" y1="158" x2="224" y2="206" />
+    <line x1="600" y1="158" x2="600" y2="206" />
+    <line x1="976" y1="158" x2="976" y2="206" />
+
+    <line x1="224" y1="306" x2="224" y2="348" />
+    <line x1="600" y1="306" x2="600" y2="348" />
+    <line x1="976" y1="306" x2="976" y2="348" />
+  </g>
+  <g stroke="#171717" stroke-width="1.8" opacity="0.65" class="dash-flow">
+    <line x1="224" y1="158" x2="224" y2="206" />
+    <line x1="600" y1="158" x2="600" y2="206" stroke="#0284C7" />
+    <line x1="976" y1="158" x2="976" y2="206" stroke="#6366F1" />
+
+    <line x1="224" y1="306" x2="224" y2="348" stroke="#059669" />
+    <line x1="600" y1="306" x2="600" y2="348" stroke="#0284C7" />
+    <line x1="976" y1="306" x2="976" y2="348" />
+  </g>
+
+  <!-- Horizontal Connectors Within Tier 2 & Tier 3 -->
+  <g stroke="#D4D4D8" stroke-width="1.8">
+    <line x1="406" y1="256" x2="430" y2="256" />
+    <line x1="770" y1="256" x2="794" y2="256" />
+    <line x1="406" y1="392" x2="430" y2="392" />
+    <line x1="770" y1="392" x2="794" y2="392" />
+  </g>
+
+  <!-- ======================================================================= -->
+  <!-- TIER 1: PRESENTATION & FLOATING SURFACES (y = 62, h = 96)               -->
+  <!-- ======================================================================= -->
+  <g transform="translate(42, 62)" filter="url(#tCard)">
+    <rect width="364" height="96" rx="14" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.2" />
+    <rect x="0" y="18" width="3.5" height="60" rx="1.75" fill="#171717" />
+    <text x="18" y="25" class="mono" font-size="9.5" font-weight="600" fill="#71717A" letter-spacing="1">SURFACE 01  ·  MAIN WORKSPACE</text>
+    <text x="18" y="48" class="sans" font-size="14.5" font-weight="700" fill="#111827">React 19 + Vite 7 + Tailwind 4</text>
+    <text x="18" y="67" class="mono" font-size="10" fill="#52525B">TimerDisplay · ModeSelector · AmbientBar</text>
+    <text x="18" y="83" class="mono" font-size="9.5" fill="#A1A1AA">Port :5002 (strictPort) · Framer Motion</text>
+  </g>
+
+  <g transform="translate(430, 62)" filter="url(#tCard)">
+    <rect width="340" height="96" rx="14" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.2" />
+    <rect x="0" y="18" width="3.5" height="60" rx="1.75" fill="#0284C7" />
+    <text x="18" y="25" class="mono" font-size="9.5" font-weight="600" fill="#0284C7" letter-spacing="1">SURFACE 02  ·  WEB FLOATING PiP</text>
+    <text x="18" y="48" class="sans" font-size="14.5" font-weight="700" fill="#111827">Document Picture-in-Picture</text>
+    <text x="18" y="67" class="mono" font-size="10" fill="#52525B">FloatingPipView via createPortal()</text>
+    <text x="18" y="83" class="mono" font-size="9.5" fill="#A1A1AA">268×84px · Auto CSS clone + popup fallback</text>
+  </g>
+
+  <g transform="translate(794, 62)" filter="url(#tCard)">
+    <rect width="364" height="96" rx="14" fill="#171717" stroke="#27272A" stroke-width="1.2" />
+    <text x="18" y="25" class="mono" font-size="9.5" font-weight="600" fill="#A5B4FC" letter-spacing="1">SURFACE 03  ·  ELECTRON DESKTOP</text>
+    <text x="18" y="48" class="sans" font-size="14.5" font-weight="700" fill="#FFFFFF">Frameless Always-on-Top Pill</text>
+    <text x="18" y="67" class="mono" font-size="10" fill="#D4D4D8">DesktopWidgetView (?view=widget)</text>
+    <text x="18" y="83" class="mono" font-size="9.5" fill="#A1A1AA">276×88px · Ctrl/Cmd+Shift+T · IPC Bridge</text>
+  </g>
+
+  <!-- ======================================================================= -->
+  <!-- TIER 2: CORE ENGINES & STATE ORCHESTRATION (y = 206, h = 100)           -->
+  <!-- ======================================================================= -->
+  <g transform="translate(42, 206)" filter="url(#tCard)">
+    <rect width="364" height="100" rx="14" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.2" />
+    <rect x="0" y="18" width="3.5" height="64" rx="1.75" fill="#059669" />
+    <text x="18" y="25" class="mono" font-size="9.5" font-weight="600" fill="#059669" letter-spacing="1">CORE ENGINE  ·  TIMING &amp; STATE</text>
+    <text x="18" y="48" class="sans" font-size="14.5" font-weight="700" fill="#111827">Zustand Store &amp; Wall-Clock</text>
+    <text x="18" y="68" class="mono" font-size="10" fill="#52525B">useTimerStore · clock.ts · useClockTick</text>
+    <text x="18" y="85" class="mono" font-size="9.5" fill="#A1A1AA">5 isolated modeStates · bilingual parser</text>
+  </g>
+
+  <g transform="translate(430, 206)" filter="url(#tCard)">
+    <rect width="340" height="100" rx="14" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.2" />
+    <rect x="0" y="18" width="3.5" height="64" rx="1.75" fill="#F59E0B" />
+    <text x="18" y="25" class="mono" font-size="9.5" font-weight="600" fill="#D97706" letter-spacing="1">REAL-TIME BUS  ·  MULTI-WINDOW</text>
+    <text x="18" y="48" class="sans" font-size="14.5" font-weight="700" fill="#111827">BroadcastChannel &amp; Coach</text>
+    <text x="18" y="68" class="mono" font-size="10" fill="#52525B">desktopSync.ts · coach.ts · worklog.ts</text>
+    <text x="18" y="85" class="mono" font-size="9.5" fill="#A1A1AA">Bidirectional widget actions · Focus Score</text>
+  </g>
+
+  <g transform="translate(794, 206)" filter="url(#tCard)">
+    <rect width="364" height="100" rx="14" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.2" />
+    <rect x="0" y="18" width="3.5" height="64" rx="1.75" fill="#6366F1" />
+    <text x="18" y="25" class="mono" font-size="9.5" font-weight="600" fill="#6366F1" letter-spacing="1">AUDIO ENGINE  ·  ACOUSTIC DSP</text>
+    <text x="18" y="48" class="sans" font-size="14.5" font-weight="700" fill="#111827">SoundEngine &amp; 100 Catalog</text>
+    <text x="18" y="68" class="mono" font-size="10" fill="#52525B">soundEngine.ts · ambientCatalog.ts</text>
+    <text x="18" y="85" class="mono" font-size="9.5" fill="#A1A1AA">Howler.js · Web Audio Synth · Hall Reverb</text>
+  </g>
+
+  <!-- ======================================================================= -->
+  <!-- TIER 3: PERSISTENCE & BACKEND LAYER (y = 348, h = 88)                   -->
+  <!-- ======================================================================= -->
+  <g transform="translate(42, 348)" filter="url(#tCard)">
+    <rect width="364" height="88" rx="14" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.2" />
+    <text x="18" y="25" class="mono" font-size="9.5" font-weight="600" fill="#71717A" letter-spacing="1">LOCAL TIER  ·  ZERO LATENCY</text>
+    <text x="18" y="48" class="sans" font-size="14" font-weight="700" fill="#111827">Offline Repository (localStorage)</text>
+    <text x="18" y="69" class="mono" font-size="10" fill="#52525B">Instant read/write · works without DB</text>
+  </g>
+
+  <g transform="translate(430, 348)" filter="url(#tCard)">
+    <rect width="340" height="88" rx="14" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.2" />
+    <text x="18" y="25" class="mono" font-size="9.5" font-weight="600" fill="#0284C7" letter-spacing="1">API GATEWAY  ·  EXPRESS 5</text>
+    <text x="18" y="48" class="sans" font-size="14" font-weight="700" fill="#111827">REST Sync Server (:5102)</text>
+    <text x="18" y="69" class="mono" font-size="10" fill="#52525B">/api/bootstrap · sessions · tasks · presets</text>
+  </g>
+
+  <g transform="translate(794, 348)" filter="url(#tCard)">
+    <rect width="364" height="88" rx="14" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.2" />
+    <text x="18" y="25" class="mono" font-size="9.5" font-weight="600" fill="#059669" letter-spacing="1">DATABASE  ·  MONGOOSE 9</text>
+    <text x="18" y="48" class="sans" font-size="14" font-weight="700" fill="#111827">MongoDB Document Store</text>
+    <text x="18" y="69" class="mono" font-size="10" fill="#52525B">sessions · tasks · preferences · sound_presets</text>
+  </g>
+</svg>

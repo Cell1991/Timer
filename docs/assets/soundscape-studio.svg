@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 455" width="100%" height="100%" fill="none">
+  <defs>
+    <linearGradient id="aBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F4F4F5" />
+    </linearGradient>
+    <filter id="aCard" x="-6%" y="-10%" width="112%" height="124%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#111827" flood-opacity="0.055" />
+    </filter>
+    <style>
+      .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      @keyframes signalFlow {
+        to { stroke-dashoffset: -48; }
+      }
+      .sig-line {
+        stroke-dasharray: 5 7;
+        animation: signalFlow 2.6s linear infinite;
+      }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="453" rx="20" fill="url(#aBg)" stroke="#E4E4E7" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="40" y="38" class="mono" font-size="10.5" font-weight="600" fill="#71717A" letter-spacing="2">HYBRID ACOUSTIC SIGNAL CHAIN  ·  100 SOUNDS ACROSS 7 CATEGORIES</text>
+  <text x="1160" y="38" text-anchor="end" class="mono" font-size="10.5" font-weight="600" fill="#6366F1">71 GAPLESS AUDIO  +  29 STUDIO SYNTHS</text>
+
+  <!-- ======================================================================= -->
+  <!-- TOP HALF: SIGNAL CHAIN FLOW DIAGRAM                                     -->
+  <!-- ======================================================================= -->
+  <!-- Base connectors -->
+  <g stroke="#E4E4E7" stroke-width="2">
+    <path d="M 332 98 L 414 98 L 414 140 L 444 140" />
+    <path d="M 332 184 L 414 184 L 414 140 L 444 140" />
+    <line x1="752" y1="140" x2="824" y2="140" />
+  </g>
+  <!-- Animated signal connectors -->
+  <g stroke="#171717" stroke-width="1.8" opacity="0.65" class="sig-line">
+    <path d="M 332 98 L 414 98 L 414 140 L 444 140" />
+    <path d="M 332 184 L 414 184 L 414 140 L 444 140" stroke="#6366F1" />
+    <line x1="752" y1="140" x2="824" y2="140" />
+  </g>
+
+  <!-- Source A: Howler.js -->
+  <g transform="translate(40, 62)" filter="url(#aCard)">
+    <rect width="292" height="72" rx="14" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.2" />
+    <rect x="0" y="16" width="3.5" height="40" rx="1.75" fill="#171717" />
+    <text x="18" y="28" class="mono" font-size="10" font-weight="600" fill="#71717A">SOURCE A  ·  HOWLER.JS</text>
+    <text x="18" y="48" class="sans" font-size="14" font-weight="700" fill="#111827">71 Gapless Audio Tracks</text>
+    <text x="18" y="63" class="mono" font-size="9.5" fill="#71717A">Lazy preload · 450ms fade-in · WAV/MP3</text>
+  </g>
+
+  <!-- Source B: Web Audio API Synth -->
+  <g transform="translate(40, 148)" filter="url(#aCard)">
+    <rect width="292" height="72" rx="14" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.2" />
+    <rect x="0" y="16" width="3.5" height="40" rx="1.75" fill="#6366F1" />
+    <text x="18" y="28" class="mono" font-size="10" font-weight="600" fill="#6366F1">SOURCE B  ·  WEB AUDIO DSP</text>
+    <text x="18" y="48" class="sans" font-size="14" font-weight="700" fill="#111827">29 Procedural Studio Synths</text>
+    <text x="18" y="63" class="mono" font-size="9.5" fill="#71717A">Noise · Detuned Pad · Chords · Pluck/Bell</text>
+  </g>
+
+  <!-- Center Stage: Convolution Reverb & Spatial Bus -->
+  <g transform="translate(444, 78)" filter="url(#aCard)">
+    <rect width="308" height="124" rx="16" fill="#171717" stroke="#27272A" stroke-width="1.2" />
+    <text x="22" y="28" class="mono" font-size="10" font-weight="600" fill="#A1A1AA" letter-spacing="1.2">ACOUSTIC SPACE ENGINE</text>
+    <text x="22" y="52" class="sans" font-size="15.5" font-weight="700" fill="#FFFFFF">2.8s Stereo Hall Reverb</text>
+    <text x="22" y="72" class="sans" font-size="11.5" fill="#D4D4D8">Warm lowpass impulse response with</text>
+    <text x="22" y="88" class="sans" font-size="11.5" fill="#D4D4D8">organic LFO breathing &amp; stereo panning.</text>
+    <rect x="22" y="99" width="124" height="16" rx="4" fill="#262626" />
+    <text x="84" y="110.5" text-anchor="middle" class="mono" font-size="9" font-weight="600" fill="#FFFFFF">ConvolverNode Bus</text>
+    <rect x="154" y="99" width="132" height="16" rx="4" fill="#262626" />
+    <text x="220" y="110.5" text-anchor="middle" class="mono" font-size="9" font-weight="600" fill="#A5B4FC">Dry/Wet Gain Ramp</text>
+  </g>
+
+  <!-- Output Stage: Master Mixer & Sleep Ramp -->
+  <g transform="translate(824, 78)" filter="url(#aCard)">
+    <rect width="336" height="124" rx="16" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.2" />
+    <rect x="0" y="18" width="3.5" height="88" rx="1.75" fill="#059669" />
+    <text x="22" y="28" class="mono" font-size="10" font-weight="600" fill="#059669" letter-spacing="1">MASTER OUTPUT BUS</text>
+    <text x="22" y="52" class="sans" font-size="15.5" font-weight="700" fill="#111827">Multi-Layer Mixer Control</text>
+    <text x="22" y="74" class="mono" font-size="10.5" fill="#52525B">• Per-sound volume sliders (5%–100%)</text>
+    <text x="22" y="92" class="mono" font-size="10.5" fill="#52525B">• Master mute + Sleep 30s auto-fade</text>
+    <text x="22" y="110" class="mono" font-size="10.5" fill="#52525B">• Harmonic completion alarm chimes</text>
+  </g>
+
+  <!-- Divider -->
+  <line x1="40" y1="244" x2="1160" y2="244" stroke="#E4E4E7" stroke-width="1" stroke-dasharray="3 5" />
+
+  <!-- ======================================================================= -->
+  <!-- BOTTOM HALF: 7-CATEGORY CATALOG SPECTRUM (100 SOUNDS)                   -->
+  <!-- ======================================================================= -->
+  <text x="40" y="270" class="mono" font-size="10" font-weight="600" fill="#71717A" letter-spacing="1.6">CATALOG DISTRIBUTION  ·  7 CATEGORIES  ·  100 CURATED SOUND LAYERS</text>
+
+  <!-- 7 Equal Columns: width=150, gap=11.6 -> 7*150 + 6*11.6 = 1120, left=40 -->
+  <g transform="translate(40, 286)">
+    <!-- Cat 1: Instruments (23) -->
+    <g transform="translate(0, 0)">
+      <rect width="150" height="86" rx="12" fill="#FFFFFF" stroke="#E4E4E7" />
+      <text x="14" y="24" class="mono" font-size="18" font-weight="700" fill="#171717">23</text>
+      <text x="136" y="22" text-anchor="end" class="mono" font-size="9" font-weight="600" fill="#6366F1">21 SYNTH</text>
+      <text x="14" y="45" class="sans" font-size="12" font-weight="700" fill="#111827">Instruments</text>
+      <text x="14" y="60" class="sans" font-size="9.5" fill="#71717A">Piano · Rhodes · 528Hz</text>
+      <rect x="14" y="70" width="122" height="4" rx="2" fill="#F4F4F5" />
+      <rect x="14" y="70" width="122" height="4" rx="2" fill="#6366F1" />
+    </g>
+
+    <!-- Cat 2: Focus & Noise (14) -->
+    <g transform="translate(161.6, 0)">
+      <rect width="150" height="86" rx="12" fill="#FFFFFF" stroke="#E4E4E7" />
+      <text x="14" y="24" class="mono" font-size="18" font-weight="700" fill="#171717">14</text>
+      <text x="136" y="22" text-anchor="end" class="mono" font-size="9" font-weight="600" fill="#71717A">8F · 6S</text>
+      <text x="14" y="45" class="sans" font-size="12" font-weight="700" fill="#111827">Focus &amp; Noise</text>
+      <text x="14" y="60" class="sans" font-size="9.5" fill="#71717A">Brown · Alpha · Drone</text>
+      <rect x="14" y="70" width="122" height="4" rx="2" fill="#F4F4F5" />
+      <rect x="14" y="70" width="76" height="4" rx="2" fill="#171717" />
+    </g>
+
+    <!-- Cat 3: Nature (14) -->
+    <g transform="translate(323.2, 0)">
+      <rect width="150" height="86" rx="12" fill="#FFFFFF" stroke="#E4E4E7" />
+      <text x="14" y="24" class="mono" font-size="18" font-weight="700" fill="#171717">14</text>
+      <text x="136" y="22" text-anchor="end" class="mono" font-size="9" font-weight="600" fill="#059669">14 FILE</text>
+      <text x="14" y="45" class="sans" font-size="12" font-weight="700" fill="#111827">Nature</text>
+      <text x="14" y="60" class="sans" font-size="9.5" fill="#71717A">Waves · River · Fire</text>
+      <rect x="14" y="70" width="122" height="4" rx="2" fill="#F4F4F5" />
+      <rect x="14" y="70" width="76" height="4" rx="2" fill="#059669" />
+    </g>
+
+    <!-- Cat 4: Travel & Places (14) -->
+    <g transform="translate(484.8, 0)">
+      <rect width="150" height="86" rx="12" fill="#FFFFFF" stroke="#E4E4E7" />
+      <text x="14" y="24" class="mono" font-size="18" font-weight="700" fill="#171717">14</text>
+      <text x="136" y="22" text-anchor="end" class="mono" font-size="9" font-weight="600" fill="#0284C7">14 FILE</text>
+      <text x="14" y="45" class="sans" font-size="12" font-weight="700" fill="#111827">Travel &amp; Places</text>
+      <text x="14" y="60" class="sans" font-size="9.5" fill="#71717A">Train · Cafe · Library</text>
+      <rect x="14" y="70" width="122" height="4" rx="2" fill="#F4F4F5" />
+      <rect x="14" y="70" width="76" height="4" rx="2" fill="#0284C7" />
+    </g>
+
+    <!-- Cat 5: Cozy & Home (14) -->
+    <g transform="translate(646.4, 0)">
+      <rect width="150" height="86" rx="12" fill="#FFFFFF" stroke="#E4E4E7" />
+      <text x="14" y="24" class="mono" font-size="18" font-weight="700" fill="#171717">14</text>
+      <text x="136" y="22" text-anchor="end" class="mono" font-size="9" font-weight="600" fill="#D97706">12F · 2S</text>
+      <text x="14" y="45" class="sans" font-size="12" font-weight="700" fill="#111827">Cozy &amp; Home</text>
+      <text x="14" y="60" class="sans" font-size="9.5" fill="#71717A">Vinyl · Keys · Kettle</text>
+      <rect x="14" y="70" width="122" height="4" rx="2" fill="#F4F4F5" />
+      <rect x="14" y="70" width="76" height="4" rx="2" fill="#F59E0B" />
+    </g>
+
+    <!-- Cat 6: Animals (11) -->
+    <g transform="translate(808, 0)">
+      <rect width="150" height="86" rx="12" fill="#FFFFFF" stroke="#E4E4E7" />
+      <text x="14" y="24" class="mono" font-size="18" font-weight="700" fill="#171717">11</text>
+      <text x="136" y="22" text-anchor="end" class="mono" font-size="9" font-weight="600" fill="#71717A">11 FILE</text>
+      <text x="14" y="45" class="sans" font-size="12" font-weight="700" fill="#111827">Animals</text>
+      <text x="14" y="60" class="sans" font-size="9.5" fill="#71717A">Cat Purr · Birds · Owl</text>
+      <rect x="14" y="70" width="122" height="4" rx="2" fill="#F4F4F5" />
+      <rect x="14" y="70" width="60" height="4" rx="2" fill="#52525B" />
+    </g>
+
+    <!-- Cat 7: Rain & Storm (10) -->
+    <g transform="translate(969.6, 0)">
+      <rect width="150" height="86" rx="12" fill="#FFFFFF" stroke="#E4E4E7" />
+      <text x="14" y="24" class="mono" font-size="18" font-weight="700" fill="#171717">10</text>
+      <text x="136" y="22" text-anchor="end" class="mono" font-size="9" font-weight="600" fill="#0284C7">10 FILE</text>
+      <text x="14" y="45" class="sans" font-size="12" font-weight="700" fill="#111827">Rain &amp; Storm</text>
+      <text x="14" y="60" class="sans" font-size="9.5" fill="#71717A">Window · Tent · Thunder</text>
+      <rect x="14" y="70" width="122" height="4" rx="2" fill="#F4F4F5" />
+      <rect x="14" y="70" width="54" height="4" rx="2" fill="#171717" />
+    </g>
+  </g>
+
+  <!-- Curated Quick Mixes Footer Strip -->
+  <g transform="translate(40, 394)">
+    <rect width="1120" height="36" rx="10" fill="#FFFFFF" stroke="#E4E4E7" />
+    <text x="16" y="22" class="mono" font-size="10" font-weight="700" fill="#171717">8 CURATED MIXES:</text>
+    <text x="150" y="22" class="sans" font-size="11.5" font-weight="500" fill="#52525B">Rainy Cafe  ·  Deep Focus  ·  Forest Night  ·  Cozy Cabin  ·  Zen Garden  ·  Night Train  ·  Ocean Calm  ·  Lo-Fi Study</text>
+    <text x="1104" y="22" text-anchor="end" class="mono" font-size="9.5" font-weight="600" fill="#71717A">+ CUSTOM PRESETS</text>
+  </g>
+</svg>
